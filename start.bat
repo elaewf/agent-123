@@ -86,12 +86,15 @@ if errorlevel 1 (
     echo       正在安装后端依赖，首次运行可能需要几分钟 ...
     "%PY%" -m pip install -r requirements.txt
     if errorlevel 1 (
-        echo.
-        echo [错误] 依赖安装失败，请检查网络连接或 requirements.txt 后重试。
-        echo        当前已使用清华镜像源：!PIP_INDEX_URL!
-        echo.
-        pause
-        exit /b 1
+        echo       国内镜像源安装失败，正在切换官方 PyPI 源重试 ...
+        "%PY%" -m pip install -r requirements.txt -i https://pypi.org/simple
+        if errorlevel 1 (
+            echo.
+            echo [错误] 依赖安装失败，请检查网络连接或 requirements.txt 后重试。
+            echo.
+            pause
+            exit /b 1
+        )
     )
 )
 echo       依赖检查通过
