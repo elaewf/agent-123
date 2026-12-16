@@ -48,7 +48,10 @@ if errorlevel 1 (
 set "VENV_OK=0"
 if exist "%PY%" (
     "%PY%" -c "import sys" >nul 2>&1
-    if not errorlevel 1 set "VENV_OK=1"
+    if not errorlevel 1 (
+        "%PY%" -m pip --version >nul 2>&1
+        if not errorlevel 1 set "VENV_OK=1"
+    )
 )
 
 if "!VENV_OK!"=="1" (
