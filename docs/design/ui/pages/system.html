@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系统管理 · 辰光 Agent 平台</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" id="rail"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div class="page-head__text">
+          <h1>系统管理</h1>
+          <p>用户、角色与权限是授权的三根支柱：用户挂角色，角色挂权限码，接口按权限码判定。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--primary" type="button" data-dialog="dlgUser">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            创建用户
+          </button>
+        </div>
+      </div>
+      <section class="card">
+        <div class="tabs" id="sysTabs" role="tablist">
+          <button type="button" data-tab="users" role="tab" aria-selected="true">用户</button>
+          <button type="button" data-tab="roles" role="tab" aria-selected="false">角色</button>
+          <button type="button" data-tab="perms" role="tab" aria-selected="false">权限码</button>
+          <button type="button" data-tab="keys" role="tab" aria-selected="false">API Key</button>
+          <button type="button" data-tab="audit" role="tab" aria-selected="false">审计日志</button>
+          <button type="button" data-tab="alerts" role="tab" aria-selected="false">告警规则</button>
+        </div>
+        <div class="card__head">
+          <div class="search">
+            <svg class="search__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+            <input class="input" id="sysSearch" type="search" placeholder="在当前标签页内搜索…" aria-label="搜索">
+          </div>
+          <span class="card__note" id="sysCount"></span>
+        </div>
+        <div id="sysPanel"></div>
+      </section>
+      <div class="grid grid--3 section-gap">
+        <section class="card">
+          <div class="card__head"><h3>默认模型</h3></div>
+          <div class="card__body">
+            <dl class="kv">
+              <dt>对话默认</dt><dd>GPT-4o</dd>
+              <dt>轻量兜底</dt><dd>GLM-4-Flash</dd>
+              <dt>温度</dt><dd>0.3</dd>
+            </dl>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card__head"><h3>安全策略</h3></div>
+          <div class="card__body">
+            <dl class="kv">
+              <dt>Token 有效期</dt><dd>30 分钟</dd>
+              <dt>登录失败锁定</dt><dd>5 次 / 10 分钟</dd>
+              <dt>验证码有效期</dt><dd>5 分钟</dd>
+            </dl>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card__head"><h3>数据源</h3></div>
+          <div class="card__body">
+            <dl class="kv">
+              <dt>数据库</dt><dd>SQLite（本地开发）</dd>
+              <dt>缓存</dt><dd>fakeredis</dd>
+              <dt>对象存储</dt><dd>MinIO</dd>
+            </dl>
+          </div>
+        </section>
+      </div>
+      <div class="notice section-gap">
+        <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/></svg>
+        <span>当前权限码字典为<b>目标态 26 条</b>（<code>init_data.py</code> 现有 12 条待迁移）。admin 角色绑定全量 26 条，operator 绑定只读 3 条。</span>
+      </div>
+    </main>
+  </div>
+</div>
+<!-- 创建用户对话框 -->
+<div class="overlay" id="dlgUser" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgUserTitle">
+    <div class="dialog__head">
+      <h3 id="dlgUserTitle">创建用户</h3>
+      <p>创建后可在用户列表中分配角色；角色决定其持有的权限码。</p>
+    </div>
+    <div class="dialog__body">
+      <div class="grid grid--2 gap-3">
+        <div class="field">
+          <label for="newUsername">账号</label>
+          <input class="input" id="newUsername" type="text" placeholder="英文字母或数字">
+        </div>
+        <div class="field">
+          <label for="newName">姓名</label>
+          <input class="input" id="newName" type="text" placeholder="真实姓名">
+        </div>
+      </div>
+      <div class="field">
+        <label for="newEmail">邮箱</label>
+        <input class="input" id="newEmail" type="email" placeholder="name@chenguang.ai">
+      </div>
+      <div class="field">
+        <label for="newRole">初始角色</label>
+        <select class="select" id="newRole">
+          <option>operator — 运营人员</option>
+          <option>admin — 管理员</option>
+        </select>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <button class="btn btn--ghost" type="button" data-close="dlgUser">取消</button>
+      <button class="btn btn--primary" type="button" data-close="dlgUser"
+              data-toast="用户已创建并分配角色" data-toast-kind="ok">创建</button>
+    </div>
+  </div>
+</div>
+<div class="toast-host" id="toasts"></div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/pages/system.js"></script>
+</body>
+</html>

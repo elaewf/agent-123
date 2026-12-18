@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt 管理 · 辰光 Agent 平台</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" id="rail"></aside>
+
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <div class="page-head">
+        <div class="page-head__text">
+          <h1>Prompt 管理</h1>
+          <p>提示词按分类集中管理，支持变量抽取与版本发布；修改后发布新版本，可回滚到任一历史版本。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--primary" type="button" data-toast="已打开新建 Prompt 表单" data-toast-kind="ok">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            新建 Prompt
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid--main-side">
+        <section class="card">
+          <div class="card__head">
+            <div class="search">
+              <svg class="search__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+              <input class="input" id="promptSearch" type="search" placeholder="搜索名称、分类或标签…" aria-label="搜索 Prompt">
+            </div>
+            <span class="card__note" id="promptCount">共 10 个模板</span>
+          </div>
+          <div id="promptTable"></div>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h3>工单分诊-标准版</h3>
+            <span class="card__note">v2.3 · 已发布</span>
+          </div>
+          <div class="card__body stack gap-4">
+            <div class="code">你是一名售后工单分诊助手。请根据用户描述判断 <em>{{category}}</em> 与 <em>{{priority}}</em>，并按以下约束作答：
+
+1. 只依据知识库内容回答，不要臆测；
+2. 涉及金额与时效，必须给出明确数字；
+3. 无法判断时，回复「需要人工介入」并说明原因。</div>
+
+            <div>
+              <div class="row between mb-3">
+                <span class="strong small">变量</span>
+                <span class="faint small">5 个</span>
+              </div>
+              <div>
+                <span class="tag tag--blue">category</span>
+                <span class="tag">priority</span>
+                <span class="tag">order_no</span>
+                <span class="tag">customer_level</span>
+                <span class="tag">kb_context</span>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div>
+              <div class="row between mb-3">
+                <span class="strong small">版本历史</span>
+                <button class="link-action" type="button" data-toast="已回滚到 v2.2">回滚</button>
+              </div>
+              <ul id="promptVersions"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="notice section-gap">
+        <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H5a2 2 0 0 0-2 2v3h4v4H5a2 2 0 0 1-2-2"/><path d="M19 7h-4a2 2 0 0 0-2 2v3h4v4h-2a2 2 0 0 1-2-2"/></svg>
+        <span>Prompt 的读操作挂 <code>prompt:list</code>，增删改与发布/回滚挂 <code>prompt:manage</code>。版本内容保存在 <code>prompt_versions</code> 表中。</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-host" id="toasts"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/pages/prompts.js"></script>
+</body>
+</html>

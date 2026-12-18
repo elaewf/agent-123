@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型管理 · 辰光 Agent 平台</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" id="rail"></aside>
+
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <div class="page-head">
+        <div class="page-head__text">
+          <h1>模型管理</h1>
+          <p>维护模型供应商与可用模型。供应商的连接状态与模型的计价一起决定 Agent 的可用性与成本。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--ghost" type="button" data-toast="正在测试全部供应商连接…" data-toast-kind="ok">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+            批量测连接
+          </button>
+          <button class="btn btn--primary" type="button" data-toast="已打开添加模型表单" data-toast-kind="ok">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            添加模型
+          </button>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card__head">
+          <h3>模型供应商</h3>
+          <span class="card__note">5 个供应商 · 已启用 10 个模型</span>
+          <div class="card__tools">
+            <button class="btn btn--ghost btn--sm" type="button" data-toast="已打开供应商表单">添加供应商</button>
+          </div>
+        </div>
+        <div class="card__body card__body--flush">
+          <div id="providerTable"></div>
+        </div>
+      </section>
+
+      <section class="card section-gap">
+        <div class="card__head">
+          <div class="search">
+            <svg class="search__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+            <input class="input" id="modelSearch" type="search" placeholder="搜索模型名称、Model ID 或供应商…" aria-label="搜索模型">
+          </div>
+          <span class="card__note" id="modelCount">共 10 个模型</span>
+        </div>
+        <div id="modelTable"></div>
+      </section>
+
+      <div class="notice section-gap">
+        <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>
+        <span>价格为每 1K tokens 的单价，落库精度 <code>Numeric(10,6)</code>。模型与供应商同属 <code>model:list</code> / <code>model:manage</code> 权限码范围。</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-host" id="toasts"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/pages/models.js"></script>
+</body>
+</html>

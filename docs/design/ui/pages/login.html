@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 辰光 Agent 平台</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div class="login">
+  <section class="login__brand">
+    <div class="login__logo">
+      <div class="rail__mark">辰</div>
+      <span>辰光 Agent 平台</span>
+    </div>
+
+    <div class="login__pitch">
+      <h1>把企业的模型、知识与人接管起来</h1>
+      <p>统一纳管模型供应商与提示词，接入知识库与工具，让每个 Agent 的调用、成本与效果都可追溯。</p>
+
+      <div class="login__metrics">
+        <div><b>16</b>已配置 Agent</div>
+        <div><b>10</b>可用模型</div>
+        <div><b>8</b>知识库</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="login__panel">
+    <form class="login__form" id="loginForm" novalidate>
+      <h2>登录</h2>
+      <p>使用平台账号登录，连续 5 次失败将锁定 10 分钟。</p>
+
+      <div class="stack gap-4">
+        <div class="field">
+          <label for="username">账号</label>
+          <input class="input" id="username" name="username" type="text" value="admin" autocomplete="username" required>
+        </div>
+
+        <div class="field">
+          <label for="password">密码</label>
+          <input class="input" id="password" name="password" type="password" value="123456" autocomplete="current-password" required>
+        </div>
+
+        <div class="field">
+          <label for="captcha">验证码</label>
+          <div class="login__row">
+            <input class="input" id="captcha" name="captcha" type="text" maxlength="4" placeholder="请输入右侧 4 位字符" required>
+            <button class="captcha" id="captchaImage" type="button" title="点击刷新验证码">7K2M</button>
+          </div>
+        </div>
+
+        <div class="row between gap-3">
+          <label class="switch">
+            <input type="checkbox" id="remember" checked>
+            记住账号
+          </label>
+          <button class="link-action" type="button" data-toast="请联系管理员重置密码">忘记密码？</button>
+        </div>
+
+        <button class="btn btn--primary h-38" type="submit" id="loginBtn">登录</button>
+      </div>
+
+      <div class="login__error notice notice--warn" id="loginError" hidden>
+        <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>
+        <span id="loginErrorText">验证码错误</span>
+      </div>
+
+      <div class="login__hint">
+        <b>演示账号</b> admin / 123456　密码错误返回 code 10003，验证码失效返回 10001 —— 均以 HTTP 200 返回业务码。
+      </div>
+    </form>
+  </section>
+</div>
+
+<div class="toast-host" id="toasts"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/pages/login.js"></script>
+</body>
+</html>

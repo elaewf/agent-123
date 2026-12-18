@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据统计 · 辰光 Agent 平台</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" id="rail"></aside>
+
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <div class="page-head">
+        <div class="page-head__text">
+          <h1>数据统计</h1>
+          <p>用量、费用与效果三块口径分开看：费用按模型归集，效果按 Agent 抽样评估。</p>
+        </div>
+        <div class="page-head__actions">
+          <div class="seg" id="rangeSeg" role="group" aria-label="时间范围">
+            <button type="button" data-value="7" aria-pressed="false">近 7 天</button>
+            <button type="button" data-value="14" aria-pressed="true">近 14 天</button>
+            <button type="button" data-value="30" aria-pressed="false">近 30 天</button>
+          </div>
+          <button class="btn btn--ghost" type="button" data-toast="已导出费用明细（CSV）" data-toast-kind="ok">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+            导出明细
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid--4">
+        <article class="stat">
+          <div class="stat__label">调用总量</div>
+          <div class="stat__value">539,026<small>次</small></div>
+          <div class="stat__foot"><span class="delta delta--up">↑ 9.6%</span><span>环比</span></div>
+        </article>
+        <article class="stat">
+          <div class="stat__label">Token 总量</div>
+          <div class="stat__value">286.4<small>M</small></div>
+          <div class="stat__foot"><span class="delta delta--up">↑ 7.2%</span><span>环比</span></div>
+        </article>
+        <article class="stat">
+          <div class="stat__label">费用合计</div>
+          <div class="stat__value">21,651<small>元</small></div>
+          <div class="stat__foot"><span class="delta delta--down">↓ 2.1%</span><span>环比</span></div>
+        </article>
+        <article class="stat">
+          <div class="stat__label">单次均成本</div>
+          <div class="stat__value">0.040<small>元</small></div>
+          <div class="stat__foot">处于预算区间内</div>
+        </article>
+      </div>
+
+      <div class="grid grid--main-side section-gap">
+        <section class="card">
+          <div class="card__head">
+            <h3>费用趋势</h3>
+            <span class="card__note">按日归集</span>
+            <div class="legend"><span><i></i>费用（元）</span></div>
+          </div>
+          <div class="card__body">
+            <div id="costChart"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h3>费用按模型归集</h3>
+            <span class="card__note">近 14 天</span>
+          </div>
+          <div class="card__body">
+            <ul id="costList"></ul>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid grid--main-side section-gap">
+        <section class="card">
+          <div class="card__head">
+            <h3>效果评估</h3>
+            <span class="card__note">人工抽样 700 次</span>
+          </div>
+          <div id="evalTable"></div>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h3>调用量对比</h3>
+            <span class="card__note">近 7 天</span>
+          </div>
+          <div class="card__body">
+            <div id="callChart"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="notice section-gap">
+        <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>本页对应后端尚未实现的<b>数据统计</b>模块（用量 / 费用 / 效果评估），当前展示为原型数据；调用量与 Token 的口径与对话日志一致。</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-host" id="toasts"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/pages/analytics.js"></script>
+</body>
+</html>

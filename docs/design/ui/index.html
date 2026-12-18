@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型总览 · 辰光 Agent 平台</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<div class="cover">
+  <header class="cover__head">
+    <div class="cover__eyebrow">辰光 Agent 平台 · UI 原型</div>
+    <h1>辰光 Agent 平台界面原型</h1>
+    <p>企业级 AI Agent 管理平台的 12 个核心界面。原型使用 HTML + CSS + JavaScript 编写，样式与脚本独立成文件，可直接在浏览器中打开并相互跳转。</p>
+    <div class="cover__meta">
+      <span><b>主题</b> 商用科技 · 淡蓝</span>
+      <span><b>依据</b> PROJECT_SPEC_V3 全量 PRD</span>
+      <span><b>页面</b> 12 个</span>
+      <span><b>日期</b> 2026-12-18</span>
+    </div>
+  </header>
+
+  <div class="cover__grid">
+    <a class="cover__card" href="pages/login.html">
+      <div class="no">01</div>
+      <h3>登录</h3>
+      <p>验证码 + 账号密码登录，展示业务错误码的返回方式。</p>
+      <span class="file">pages/login.html</span>
+    </a>
+
+    <a class="cover__card" href="pages/dashboard.html">
+      <div class="no">02</div>
+      <h3>工作台</h3>
+      <p>指标卡、编排链路、调用趋势与平台告警。</p>
+      <span class="file">pages/dashboard.html</span>
+    </a>
+
+    <a class="cover__card" href="pages/agents.html">
+      <div class="no">03</div>
+      <h3>Agent 管理</h3>
+      <p>列表、状态筛选、启停与发布操作。</p>
+      <span class="file">pages/agents.html</span>
+    </a>
+
+    <a class="cover__card" href="pages/agent-detail.html">
+      <div class="no">04</div>
+      <h3>Agent 详情</h3>
+      <p>模型、检索、工具配置与版本回滚。</p>
+      <span class="file">pages/agent-detail.html</span>
+    </a>
+
+    <a class="cover__card" href="pages/models.html">
+      <div class="no">05</div>
+      <h3>模型管理</h3>
+      <p>供应商接入与模型计价、能力标签。</p>
+      <span class="file">pages/models.html</span>
+    </a>
+
+    <a class="cover__card" href="pages/prompts.html">
+      <div class="no">06</div>
+      <h3>Prompt 管理</h3>
+      <p>模板列表、变量抽取与版本历史。</p>
+      <span class="file">pages/prompts.html</span>
+    </a>
+
+    <a class="cover__card" href="pages/knowledge.html">
+      <div class="no">07</div>
+      <h3>知识库</h3>
+      <p>知识库列表、文档处理状态与分段预览。</p>
+      <span class="file">pages/knowledge.html</span>
+    </a>
+
+    <a class="cover__card" href="pages/tools.html">
+      <div class="no">08</div>
+      <h3>工具管理</h3>
+      <p>工具注册、调用指标与测试调用面板。</p>
+      <span class="file">pages/tools.html</span>
+    </a>
+
+    <a class="cover__card" href="pages/conversations.html">
+      <div class="no">09</div>
+      <h3>对话日志</h3>
+      <p>会话列表、消息内容与链路追踪。</p>
+      <span class="file">pages/conversations.html</span>
+    </a>
+
+    <a class="cover__card" href="pages/analytics.html">
+      <div class="no">10</div>
+      <h3>数据统计</h3>
+      <p>费用趋势、成本归集与效果评估。</p>
+      <span class="file">pages/analytics.html</span>
+    </a>
+
+    <a class="cover__card" href="pages/system.html">
+      <div class="no">11</div>
+      <h3>系统管理</h3>
+      <p>用户、角色、权限码、API Key 与审计。</p>
+      <span class="file">pages/system.html</span>
+    </a>
+
+    <a class="cover__card" href="pages/authz.html">
+      <div class="no">12</div>
+      <h3>权限视图</h3>
+      <p>管理员与运营人员的界面差异对照。</p>
+      <span class="file">pages/authz.html</span>
+    </a>
+  </div>
+
+  <div class="cover__note">
+    <b>配色说明</b>　主色为淡蓝体系（<code>#1A6FD4</code> / <code>#2E86E8</code>），深海军蓝侧栏 <code>#0A2743</code>，青绿 <code>#0E8F94</code> 表示正向、琥珀 <code>#B4761A</code> 表示异常，全站不使用红、粉等色。<br>
+    <b>文件结构</b>　<code>assets/css/</code>（tokens / base / components / pages）、<code>assets/js/</code>（data / ui / pages/*）、<code>pages/*.html</code>。所有页面共享同一套设计令牌与组件样式，脚本按页拆分。
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/ui.js"></script>
+</body>
+</html>

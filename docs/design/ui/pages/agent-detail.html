@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 详情 · 辰光 Agent 平台</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" id="rail"></aside>
+
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <div class="page-head">
+        <div class="page-head__text">
+          <h1>客服工单分诊助手</h1>
+          <p>对话型 · v2.4 · 由李文博于 2026-12-18 08:52 发布，近 7 天调用 12,480 次。</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--ghost" href="agents.html">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            返回列表
+          </a>
+          <button class="btn btn--ghost" type="button" data-toast="已停止该 Agent" data-toast-kind="ok">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v16M15 4v16"/></svg>
+            停止
+          </button>
+          <button class="btn btn--primary" type="button" data-toast="已发布 v2.5 版本" data-toast-kind="ok">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+            发布新版本
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid--4">
+        <article class="stat">
+          <div class="stat__label">7 日调用</div>
+          <div class="stat__value">12,480<small>次</small></div>
+          <div class="stat__foot"><span class="delta delta--up">↑ 8.4%</span><span>环比</span></div>
+        </article>
+        <article class="stat">
+          <div class="stat__label">成功率</div>
+          <div class="stat__value">98.6<small>%</small></div>
+          <div class="stat__foot">近 7 天无异常</div>
+        </article>
+        <article class="stat">
+          <div class="stat__label">平均延迟</div>
+          <div class="stat__value">2.4<small>s</small></div>
+          <div class="stat__foot">首字延迟 640 ms</div>
+        </article>
+        <article class="stat">
+          <div class="stat__label">7 日成本</div>
+          <div class="stat__value">486.2<small>元</small></div>
+          <div class="stat__foot">单次均 0.039 元</div>
+        </article>
+      </div>
+
+      <div class="grid grid--main-side section-gap">
+        <section class="card">
+          <div class="card__head">
+            <h3>配置</h3>
+            <span class="card__note">模型、提示词、知识与工具的组合</span>
+          </div>
+          <div class="card__body stack gap-5">
+            <div>
+              <h4 class="mb-3">模型与参数</h4>
+              <dl class="kv">
+                <dt>模型</dt><dd>GPT-4o</dd>
+                <dt>温度</dt><dd>0.3</dd>
+                <dt>最大输出</dt><dd>2,048 tokens</dd>
+                <dt>超时</dt><dd>30 s</dd>
+              </dl>
+            </div>
+            <div class="divider"></div>
+            <div>
+              <h4 class="mb-3">知识库检索</h4>
+              <dl class="kv">
+                <dt>知识库</dt><dd>售后知识库</dd>
+                <dt>检索方式</dt><dd>向量 + 关键词混合</dd>
+                <dt>Top K</dt><dd>5</dd>
+                <dt>相似度阈值</dt><dd>0.72</dd>
+              </dl>
+            </div>
+            <div class="divider"></div>
+            <div>
+              <h4 class="mb-3">工具</h4>
+              <div>
+                <span class="tag tag--blue">工单查询</span>
+                <span class="tag tag--blue">订单核验</span>
+                <span class="tag tag--blue">敏感词检测</span>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div>
+              <h4 class="mb-3">当前提示词</h4>
+              <div class="code">你是一名售后工单分诊助手。请根据用户描述判断 {{category}} 与 {{priority}}，并只依据知识库内容作答。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h3>版本历史</h3>
+            <span class="card__note">可回滚</span>
+          </div>
+          <div class="card__body">
+            <div class="trace" id="versionList"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="notice section-gap">
+        <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>启停、发布与回滚同属 <code>agent:control</code>；查看版本列表属于 <code>agent:version</code>。两者是独立权限码，可只授予查看而不授予发布。</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-host" id="toasts"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/pages/agent-detail.js"></script>
+</body>
+</html>

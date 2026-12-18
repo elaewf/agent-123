@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 管理 · 辰光 Agent 平台</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" id="rail"></aside>
+
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <div class="page-head">
+        <div class="page-head__text">
+          <h1>Agent 管理</h1>
+          <p>管理 Agent 的模型、提示词、知识库与工具配置，控制启停与版本发布。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--ghost" type="button" data-toast="已刷新 Agent 状态" data-toast-kind="ok">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+            刷新
+          </button>
+          <button class="btn btn--primary" type="button" data-dialog="dlgCreate">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            新建 Agent
+          </button>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card__head">
+          <div class="search">
+            <svg class="search__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+            <input class="input" id="agentSearch" type="search" placeholder="搜索 Agent 名称、模型或知识库…" aria-label="搜索 Agent">
+          </div>
+          <div class="seg" id="agentFilter" role="group" aria-label="按状态筛选">
+            <button type="button" data-value="all" aria-pressed="true">全部 12</button>
+            <button type="button" data-value="ok" aria-pressed="false">运行中 7</button>
+            <button type="button" data-value="draft" aria-pressed="false">草稿 2</button>
+            <button type="button" data-value="idle" aria-pressed="false">已停用 2</button>
+            <button type="button" data-value="warn" aria-pressed="false">异常 1</button>
+          </div>
+          <div class="card__tools">
+            <button class="btn btn--ghost btn--sm" type="button" data-toast="筛选条件已重置">
+              <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>
+              筛选
+            </button>
+          </div>
+        </div>
+
+        <div id="agentTable"></div>
+
+        <div class="table-foot">
+          <span id="agentCount">共 12 个 Agent</span>
+          <span class="pager">
+            <button type="button" aria-label="上一页" disabled>‹</button>
+            <button type="button" aria-current="true">1</button>
+            <button type="button">2</button>
+            <button type="button" aria-label="下一页">›</button>
+          </span>
+        </div>
+      </section>
+
+      <div class="notice section-gap">
+        <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span>操作按钮按权限码显隐：无 <code>agent:create</code> 时「新建 Agent」不可见，无 <code>agent:control</code> 时启停与发布按钮不渲染。前端只是体验层，实际拦截在接口入口。</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- 新建 Agent 对话框 -->
+<div class="overlay" id="dlgCreate" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgCreateTitle">
+    <div class="dialog__head">
+      <h3 id="dlgCreateTitle">新建 Agent</h3>
+      <p>创建后可继续配置提示词变量、知识库检索参数与工具调用。</p>
+    </div>
+    <div class="dialog__body">
+      <div class="field">
+        <label for="newAgentName">Agent 名称</label>
+        <input class="input" id="newAgentName" type="text" placeholder="例如：售后工单分诊助手">
+      </div>
+      <div class="grid grid--2 gap-3">
+        <div class="field">
+          <label for="newAgentType">类型</label>
+          <select class="select" id="newAgentType">
+            <option>对话型</option>
+            <option>分析型</option>
+            <option>创意型</option>
+            <option>工作流型</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="newAgentModel">模型</label>
+          <select class="select" id="newAgentModel">
+            <option>GPT-4o</option>
+            <option>Claude 3.5 Sonnet</option>
+            <option>Qwen-Max</option>
+            <option>GLM-4</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="newAgentDesc">用途说明</label>
+        <textarea class="textarea" id="newAgentDesc" rows="3" placeholder="描述该 Agent 解决的业务问题，便于团队理解与复用"></textarea>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <button class="btn btn--ghost" type="button" data-close="dlgCreate">取消</button>
+      <button class="btn btn--primary" type="button" data-close="dlgCreate"
+              data-toast="Agent 已创建为草稿，可继续配置" data-toast-kind="ok">创建</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-host" id="toasts"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/pages/agents.js"></script>
+</body>
+</html>

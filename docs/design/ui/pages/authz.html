@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>权限视图 · 辰光 Agent 平台</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" id="rail"></aside>
+
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <div class="page-head">
+        <div class="page-head__text">
+          <h1>权限视图</h1>
+          <p>同一个界面在两个角色下的差别：菜单与操作按钮按权限码显隐，接口调用则由后端统一拦截。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--ghost" type="button" data-toast="已复制当前权限快照">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5h10"/></svg>
+            复制快照
+          </button>
+        </div>
+      </div>
+
+      <div class="compare">
+        <section class="card">
+          <div class="compare__head">
+            <div>
+              <div class="who">林致远</div>
+              <div class="role">admin · 超级管理员（is_superuser = true）</div>
+            </div>
+            <span class="avatar">林</span>
+          </div>
+          <div class="card__body stack gap-4">
+            <div>
+              <div class="row between mb-3">
+                <span class="strong small">可见菜单</span>
+                <span class="faint small">9 / 9</span>
+              </div>
+              <ul id="adminMenu"></ul>
+            </div>
+            <div class="divider"></div>
+            <div>
+              <div class="row between mb-3">
+                <span class="strong small">操作按钮</span>
+                <span class="faint small">全部可见</span>
+              </div>
+              <ul id="adminActions"></ul>
+            </div>
+            <div class="notice">
+              <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>
+              <span>超管身份<b>先短路放行</b>，不参与权限码判定；因此即使某条权限码被误删，管理员也不会被锁在系统外。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="compare__head">
+            <div>
+              <div class="who">陈思远</div>
+              <div class="role">operator · 运营人员（is_superuser = false）</div>
+            </div>
+            <span class="avatar">陈</span>
+          </div>
+          <div class="card__body stack gap-4">
+            <div>
+              <div class="row between mb-3">
+                <span class="strong small">可见菜单</span>
+                <span class="faint small" id="operatorMenuCount"></span>
+              </div>
+              <ul id="operatorMenu"></ul>
+            </div>
+            <div class="divider"></div>
+            <div>
+              <div class="row between mb-3">
+                <span class="strong small">操作按钮</span>
+                <span class="faint small" id="operatorActionCount"></span>
+              </div>
+              <ul id="operatorActions"></ul>
+            </div>
+            <div>
+              <div class="row between mb-2">
+                <span class="strong small">持有的权限码</span>
+                <span class="faint small">3 条</span>
+              </div>
+              <div id="operatorPerms"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid grid--2 section-gap">
+        <section class="card">
+          <div class="card__head">
+            <h3>越权请求的响应</h3>
+            <span class="card__note">直接调接口，绕过界面</span>
+          </div>
+          <div class="card__body stack gap-4">
+            <div class="deny-box" id="denyBox"></div>
+            <p class="muted small">
+              后端以 HTTP 200 返回业务错误码 40301，前端 apiClient 拦截后提示「无权限执行该操作」。
+              界面隐藏按钮只是体验层，真正的边界在这里。
+            </p>
+            <div class="row gap-2">
+              <button class="btn btn--danger btn--sm" type="button" data-deny>
+                以 operator 身份调用 POST /api/v1/agents
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h3>判定顺序</h3>
+            <span class="card__note">require_permission(code)</span>
+          </div>
+          <div class="card__body">
+            <div class="trace" id="authzTraceList"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="notice section-gap">
+        <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span>权限变更后需<b>重新登录</b>生效：前端只在布局挂载时拉取一次 <code>GET /users/me</code> 的权限码列表，不做实时推送。</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-host" id="toasts"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/pages/authz.js"></script>
+</body>
+</html>

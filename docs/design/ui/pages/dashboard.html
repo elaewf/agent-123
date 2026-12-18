@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作台 · 辰光 Agent 平台</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" id="rail"></aside>
+
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <div class="page-head">
+        <div class="page-head__text">
+          <h1>工作台</h1>
+          <p>平台今日运行概览：调用量、成本与异常集中在这里，先看异常再看明细。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--ghost" type="button" data-toast="已导出近 14 日运行报告（CSV）" data-toast-kind="ok">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+            导出报告
+          </button>
+          <a class="btn btn--primary" href="agents.html">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            新建 Agent
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid--4" id="statCards"></div>
+
+      <section class="chain section-gap" aria-labelledby="chainTitle">
+        <div class="chain__head">
+          <h3 id="chainTitle">编排链路</h3>
+          <p>平台当前的资源构成，Agent 位于链路末端</p>
+        </div>
+        <div class="chain__track" id="chainTrack"></div>
+      </section>
+
+      <div class="grid grid--main-side section-gap">
+        <section class="card">
+          <div class="card__head">
+            <h3>调用量趋势</h3>
+            <span class="card__note">近 14 天</span>
+            <div class="legend"><span><i></i>调用次数</span></div>
+          </div>
+          <div class="card__body">
+            <div id="trendChart"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h3>平台告警</h3>
+            <span class="card__note">4 条未处理</span>
+          </div>
+          <div class="card__body" id="alertList"></div>
+        </section>
+      </div>
+
+      <div class="grid grid--2 section-gap">
+        <section class="card">
+          <div class="card__head">
+            <h3>Agent 调用排行</h3>
+            <span class="card__note">近 7 天</span>
+            <a class="btn btn--quiet btn--sm" href="analytics.html">查看统计</a>
+          </div>
+          <div class="card__body">
+            <ul id="topList"></ul>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h3>最近发布</h3>
+            <span class="card__note">Agent 版本与知识库重建</span>
+          </div>
+          <div class="card__body card__body--flush">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr><th>对象</th><th>版本 / 动作</th><th>执行人</th><th class="num">时间</th></tr>
+                </thead>
+                <tbody id="releaseRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="notice section-gap">
+        <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>
+        <span>当前以 <b>本地开发配置</b> 运行（SQLite + fakeredis）。MySQL / Redis / MinIO 可通过 docker-compose 启用。</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-host" id="toasts"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/pages/dashboard.js"></script>
+</body>
+</html>

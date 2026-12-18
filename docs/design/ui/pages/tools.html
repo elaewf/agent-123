@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具管理 · 辰光 Agent 平台</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" id="rail"></aside>
+
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <div class="page-head">
+        <div class="page-head__text">
+          <h1>工具管理</h1>
+          <p>注册 Agent 可调用的工具：内置函数、HTTP API 或自定义函数。调用成功率与延迟决定它是否适合进生产链路。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--primary" type="button" data-dialog="dlgTool">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            注册工具
+          </button>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card__head">
+          <div class="search">
+            <svg class="search__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+            <input class="input" id="toolSearch" type="search" placeholder="搜索工具名称或用途…" aria-label="搜索工具">
+          </div>
+          <div class="seg" id="toolFilter" role="group" aria-label="按类型筛选">
+            <button type="button" data-value="all" aria-pressed="true">全部 8</button>
+            <button type="button" data-value="HTTP API" aria-pressed="false">HTTP API 4</button>
+            <button type="button" data-value="内置函数" aria-pressed="false">内置函数 3</button>
+            <button type="button" data-value="自定义函数" aria-pressed="false">自定义 1</button>
+          </div>
+        </div>
+        <div id="toolTable"></div>
+        <div class="table-foot">
+          <span id="toolCount">共 8 个工具</span>
+          <span class="pager">
+            <button type="button" aria-current="true">1</button>
+          </span>
+        </div>
+      </section>
+
+      <div class="grid grid--2 section-gap">
+        <section class="card">
+          <div class="card__head">
+            <h3>工单查询 · 测试调用</h3>
+            <span class="card__note">HTTP API</span>
+          </div>
+          <div class="card__body stack gap-4">
+            <div class="field">
+              <label for="toolArgs">调用参数（JSON）</label>
+              <textarea class="textarea" id="toolArgs" rows="5">{
+  "order_no": "SO-20261218-3312",
+  "mobile": "138****6621"
+}</textarea>
+            </div>
+            <div class="row gap-2">
+              <button class="btn btn--primary btn--sm" type="button" data-toast="调用成功，耗时 182 ms" data-toast-kind="ok">执行调用</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-toast="已重置为示例参数">重置</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h3>调用结果</h3>
+            <span class="card__note">200 OK · 182 ms</span>
+          </div>
+          <div class="card__body">
+            <div class="code">{
+  "order_no": "SO-20261218-3312",
+  "status": "已签收",
+  "signed_at": "2026-12-16 14:22:08",
+  "items": [
+    { "sku": "TV-55-U7K", "name": "55 英寸 4K 电视", "qty": 1 }
+  ],
+  "after_sale": { "window_days": 15, "used": 2 }
+}</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="notice section-gap">
+        <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 21H3l6.3-9.7a4 4 0 0 0 5.4-5z"/></svg>
+        <span>测试调用同样属于写操作，挂 <code>tool:manage</code>；只有列表与详情挂 <code>tool:list</code>。</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- 注册工具对话框 -->
+<div class="overlay" id="dlgTool" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgToolTitle">
+    <div class="dialog__head">
+      <h3 id="dlgToolTitle">注册工具</h3>
+      <p>HTTP API 类工具需提供接入地址与参数 Schema。</p>
+    </div>
+    <div class="dialog__body">
+      <div class="field">
+        <label for="toolName">工具名称</label>
+        <input class="input" id="toolName" type="text" placeholder="例如：物流轨迹查询">
+      </div>
+      <div class="field">
+        <label for="toolType">类型</label>
+        <select class="select" id="toolType">
+          <option>HTTP API</option>
+          <option>内置函数</option>
+          <option>自定义函数</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="toolDesc">用途说明</label>
+        <textarea class="textarea" id="toolDesc" rows="2" placeholder="一句话说明这个工具解决什么问题，Agent 会据此判断何时调用"></textarea>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <button class="btn btn--ghost" type="button" data-close="dlgTool">取消</button>
+      <button class="btn btn--primary" type="button" data-close="dlgTool"
+              data-toast="工具已注册，默认处于停用状态" data-toast-kind="ok">注册</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-host" id="toasts"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/pages/tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对话日志 · 辰光 Agent 平台</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" id="rail"></aside>
+
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <div class="page-head">
+        <div class="page-head__text">
+          <h1>对话日志</h1>
+          <p>每次对话的轮次、Token 与成本都可追溯到具体步骤，便于定位回答质量与性能问题。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--ghost" type="button" data-toast="已导出当前筛选结果（CSV）" data-toast-kind="ok">
+            <svg class="rail__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+            导出
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid--4">
+        <article class="stat">
+          <div class="stat__label">今日对话</div>
+          <div class="stat__value">1,284<small>次</small></div>
+          <div class="stat__foot"><span class="delta delta--up">↑ 14.2%</span><span>较昨日</span></div>
+        </article>
+        <article class="stat">
+          <div class="stat__label">平均轮次</div>
+          <div class="stat__value">4.8<small>轮</small></div>
+          <div class="stat__foot">单轮平均 620 tokens</div>
+        </article>
+        <article class="stat">
+          <div class="stat__label">满意度</div>
+          <div class="stat__value">92.4<small>%</small></div>
+          <div class="stat__foot">已标注 386 次</div>
+        </article>
+        <article class="stat">
+          <div class="stat__label">异常会话</div>
+          <div class="stat__value">18<small>次</small></div>
+          <div class="stat__foot"><span class="delta delta--down">↑ 4</span><span>需人工复核</span></div>
+        </article>
+      </div>
+
+      <section class="card section-gap">
+        <div class="card__head">
+          <div class="search">
+            <svg class="search__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+            <input class="input" id="convSearch" type="search" placeholder="搜索会话编号、Agent 或用户…" aria-label="搜索对话">
+          </div>
+          <span class="card__note" id="convCount">共 9 条会话</span>
+        </div>
+        <div id="convTable"></div>
+        <div class="table-foot">
+          <span>显示第 1–9 条，共 1,284 条</span>
+          <span class="pager">
+            <button type="button" aria-label="上一页" disabled>‹</button>
+            <button type="button" aria-current="true">1</button>
+            <button type="button">2</button>
+            <button type="button">3</button>
+            <button type="button" aria-label="下一页">›</button>
+          </span>
+        </div>
+      </section>
+
+      <div class="grid grid--main-side section-gap">
+        <section class="card" id="session">
+          <div class="card__head">
+            <h3>会话内容 · CV-20261218-0842</h3>
+            <span class="card__note">客服工单分诊助手 · 张敏</span>
+            <div class="card__tools">
+              <button class="btn btn--ghost btn--sm" type="button" data-toast="已标记为「回答准确」" data-toast-kind="ok">标记准确</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-toast="已提交人工复核" data-toast-kind="warn">送人工复核</button>
+            </div>
+          </div>
+          <div class="card__body" id="msgList"></div>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h3>链路追踪</h3>
+            <span class="card__note">总耗时 3.4 s</span>
+          </div>
+          <div class="card__body">
+            <div class="trace" id="traceList"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-host" id="toasts"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/pages/conversations.js"></script>
+</body>
+</html>

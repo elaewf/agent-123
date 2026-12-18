@@ -1,0 +1,7 @@
+{
+  "name": "chenguang-prototype-tools",
+  "private": true,
+  "type": "module",
+  "description": "原型截图工具（Playwright）",
+  "dependencies": { "playwright": "^1.66.1" }
+}
